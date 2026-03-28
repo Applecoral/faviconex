@@ -1,0 +1,55 @@
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.dark body {
+    background-color: #020617;
+    color: #f8fafc;
+}
+
+.glass {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.dark .glass {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.card-active {
+    border-color: #a78bfa !important;
+    background: rgba(167, 139, 250, 0.05) !important;
+}
+
+.btn-primary {
+    background-color: #8b5cf6;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #7c3aed;
+}
+
+.btn-secondary {
+    background-color: #64748b;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #475569;
+}
+
+.text-gradient {
+    background-image: linear-gradient(to right, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ring-violet-500:focus {
+    --tw-ring-color: #8b5cf6;
+}

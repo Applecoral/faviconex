@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favicon Extractor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300">
+
+    <div class="max-w-5xl mx-auto px-6 py-12">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-semibold mb-2 text-gradient">Favicon Extractor</h1>
+            <p class="text-slate-500 dark:text-slate-400">Extract and download website icons in bulk.</p>
+        </header>
+
+        <!-- Input -->
+        <div class="glass rounded-3xl p-8 shadow-sm mb-10">
+            <textarea id="urlInput" rows="5" class="w-full p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-violet-500 outline-none transition-all mb-4" placeholder="Enter URLs (e.g., google.com, github.com)"></textarea>
+            <div class="flex flex-col sm:flex-row gap-4 items-center justify-between">
+                <button onclick="loadSamples()" class="text-sm text-violet-600 hover:underline">Load Samples</button>
+                <button onclick="startExtraction()" class="w-full sm:w-auto px-8 py-3 btn-primary text-white font-medium rounded-xl transition-all active:scale-95 shadow-lg shadow-violet-500/20">
+                    Extract Icons
+                </button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultsWrapper" class="hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-semibold">Found Icons</h2>
+                <div class="space-x-4">
+                    <button onclick="selectAll()" class="text-sm text-slate-600 dark:text-slate-400">Select All</button>
+                    <button onclick="clearAll()" class="text-sm text-red-500">Clear</button>
+                </div>
+            </div>
+
+            <div id="iconGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-24"></div>
+        </div>
+    </div>
+
+    <!-- Download Fixed Bar -->
+    <div id="downloadBar" class="fixed bottom-0 left-0 right-0 p-6 glass border-t border-slate-200 dark:border-slate-800 transform translate-y-full transition-transform duration-300 z-50">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <p class="font-medium"><span id="selCount">0</span> Selected</p>
+            <button id="dlBtn" onclick="downloadZip()" class="px-10 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-semibold hover:opacity-90 transition-all disabled:opacity-50">
+                Download ZIP
+            </button>
+        </div>
+    </div>
+
+    <canvas id="canvas" class="hidden"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
